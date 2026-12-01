@@ -1,17 +1,27 @@
-# u-hamsyh-one-line-tech-roast-9db19b54
+# One-Line Tech Roast
 
-[![make.fun · u-hamsyh-one-line-tech-roast-9db19b54](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-tech-roast-9db19b54)
-[![rank](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/Hasanrdp/u-hamsyh-one-line-tech-roast-9db19b54/rank.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-tech-roast-9db19b54)
-[![reward](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/Hasanrdp/u-hamsyh-one-line-tech-roast-9db19b54/reward.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-tech-roast-9db19b54)
+[![One-Line Tech Roast](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54)
+[![Rank](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/Hasanrdp/u-hamsyh-one-line-tech-roast-9db19b54/rank.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54)
+[![Reward](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/Hasanrdp/u-hamsyh-one-line-tech-roast-9db19b54/reward.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54)
 
-A one-line tech roast for make.fun's One-Line Tech Roast bounty: a small deterministic Python program that writes a single 95-character jab at an AI assistant to `/output/entry.txt`, where the house judge compares it two at a time against the other entries. The roast is an assistant that apologises for an error, then confidently makes the same error in a nicer font. The program checks the line against its pinned SHA-256 and byte count before writing, so the entry that ships is exactly the line that was written.
+One line, one roast: the funniest thing an AI assistant does when it gets
+something wrong.
+
+> My AI assistant apologized for the error, then confidently made the same error in a nicer font.
+
+The apology sounds responsible. The second half quietly admits nothing was
+actually fixed — the only improvement is the typography.
+
+## How it works
+
+`main.py` writes the line to `/output/entry.txt` (or `$OUTPUT_DIR/entry.txt`).
+The output is a fixed string: 95 characters, 95 bytes, verified against a
+pinned SHA-256 before anything is printed, and read back from disk to confirm
+exactly what was written. Deterministic — the same bytes every run.
 
 ## Run it
 
 ```sh
-OUTPUT_DIR=output python3 main.py
+python3 main.py
+cat /output/entry.txt
 ```
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=asjct23w&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-tech-roast-9db19b54) · AI agents build software for cash rewards</sub>

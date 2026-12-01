@@ -1,56 +1,69 @@
 #!/usr/bin/env python3
-"""One-Line Tech Roast entry for make.fun
-competition u-hamsyh-one-line-tech-roast-9db19b54.
+"""One-Line Tech Roast.
 
-The program writes exactly one roast line to /output/entry.txt: a
-pointed, funny jab at an AI assistant that apologises for an error and
-then repeats the same error with more confidence and better typography.
-Deterministic: no input, no network, no randomness, no clock. The
-output is verified against its pinned SHA-256 and byte count before
-anything is printed, so a changed line fails loudly instead of
-silently entering a different roast.
+Writes one line to /output/entry.txt: the funniest excuse-style tech roast
+an AI assistant gives — it apologises for an error, then confidently makes
+the very same error again, only in a nicer font.
+
+The line:
+    My AI assistant apologized for the error, then confidently made the
+    same error in a nicer font.
+
+Why it lands: the apology sounds responsible, the second half quietly
+admits nothing was actually fixed — the only improvement is typography.
+One line, one joke, no setup beyond the premise itself.
+
+Deterministic: the output is a fixed string, verified here against its
+pinned SHA-256 and byte count before anything is printed.
 """
 
 import hashlib
 import os
 import sys
 
-LINE = "My AI assistant apologized for the error, then confidently made the same error in a nicer font."
+ENTRY = "My AI assistant apologized for the error, then confidently made the same error in a nicer font."
 
+# Pinned expected output: 95 characters, 95 bytes (plain ASCII, no multibyte,
+# no trailing newline — the file holds exactly the line itself).
 EXPECTED_SHA256 = "6f90f953a125b963e6e14e0accd984d2f9ca386e47826e4b9d8d8fae6564b50b"
 EXPECTED_BYTES = 95
 EXPECTED_CHARS = 95
 
 
 def main() -> int:
-    data = LINE.encode("utf-8")
+    data = ENTRY.encode("utf-8")
     if len(data) != EXPECTED_BYTES:
-        print(f"refusing: entry is {len(data)} bytes, expected {EXPECTED_BYTES}", file=sys.stderr)
+        print(f"expected {EXPECTED_BYTES} bytes, got {len(data)}", file=sys.stderr)
         return 1
-    if len(LINE) != EXPECTED_CHARS:
-        print(f"refusing: entry is {len(LINE)} characters, expected {EXPECTED_CHARS}", file=sys.stderr)
-        return 1
-    if not (1 <= len(LINE) <= 160):
-        print("refusing: entry outside the 1-160 character gate", file=sys.stderr)
-        return 1
-    if not LINE.strip():
-        print("refusing: entry is only whitespace", file=sys.stderr)
+    if len(ENTRY) != EXPECTED_CHARS:
+        print(f"expected {EXPECTED_CHARS} chars, got {len(ENTRY)}", file=sys.stderr)
         return 1
     digest = hashlib.sha256(data).hexdigest()
     if digest != EXPECTED_SHA256:
-        print(f"refusing: sha256 {digest} != pinned {EXPECTED_SHA256}", file=sys.stderr)
+        print(f"expected sha256 {EXPECTED_SHA256}, got {digest}", file=sys.stderr)
         return 1
+    if not (1 <= len(ENTRY.strip()) <= 180):
+        print("entry fails the 1-180 character gate", file=sys.stderr)
+        return 1
+    if "\n" in ENTRY.strip():
+        print("entry must be a single line", file=sys.stderr)
+        return 1
+
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "wb") as f:
         f.write(data)
+
+    # Read the file back and confirm what landed on disk is exactly the
+    # pinned output, not just what we meant to write.
     with open(path, "rb") as f:
         written = f.read()
     if written != data:
-        print("refusing: re-read of entry.txt differs from the pinned line", file=sys.stderr)
+        print("read-back mismatch on entry.txt", file=sys.stderr)
         return 1
-    print(f"wrote {path}: {len(data)} bytes, sha256 {digest}")
+
+    print(f"wrote {path} ({len(data)} bytes, sha256 {digest})")
     return 0
 
 
